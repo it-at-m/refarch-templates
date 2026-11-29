@@ -41,7 +41,7 @@
     "@openapitools/openapi-generator-cli": "2.43.0",
     "@tsconfig/node-lts": "26.0.1",
     "@types/jsdom": "30.0.0",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@vitejs/plugin-vue": "6.0.11",
     "@vue/devtools-api": "8.2.1",
     "@vue/eslint-config-typescript": "14.9.0",
