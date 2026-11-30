@@ -2,18 +2,26 @@ from pathlib import Path
 import re
 import sys
 
-template_type, java_package, project_slug = sys.argv[1:4]
+template_type, java_package, project_slug, module_name = sys.argv[1:5]
 
 OLD_GROUP = "de.muenchen.oss.refarch"
 old_package = f"{OLD_GROUP}.{template_type}"
 new_group = java_package.rsplit(".", 1)[0]
+OLD_APP = "MicroServiceApplication"
+new_app = "".join(part.capitalize() for part in re.split(r"[^A-Za-z0-9]+", f"{project_slug}-{module_name}")) + "Application"
+
+for app in Path("src/main/java").rglob(f"{OLD_APP}.java"):
+    app.replace(app.with_name(f"{new_app}.java"))
 
 # Full package only: the bare OLD_GROUP is also the groupId of the external refarch-pmd dependency.
 for path in Path("src").rglob("*"):
     if path.is_file() and path.suffix in {".java", ".yml", ".yaml", ".properties", ".xml"}:
         text = path.read_text()
-        if old_package in text:
-            path.write_text(text.replace(old_package, java_package))
+        new_text = text.replace(old_package, java_package)
+        if path.suffix == ".java":
+            new_text = new_text.replace(OLD_APP, new_app)
+        if new_text != text:
+            path.write_text(new_text)
 
 for yml in Path("src/main/resources").glob("application*.yml"):
     yml.write_text(yml.read_text().replace(f"{OLD_GROUP}:", f"{new_group}:"))
