@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@muenchen/prettier-codeformat": "1.0.2",
-    "markdownlint-cli": "0.50.0",
+    "markdownlint-cli": "0.50.1",
     "mermaid": "11.17.2",
     "prettier": "3.10.1",
     "vitepress": "1.6.4",
