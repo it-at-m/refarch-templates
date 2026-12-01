@@ -61,7 +61,7 @@ jobs:
           app-path: ${{ matrix.app-path }}
       - id: maven # required for steps.* syntax
         if: ${{ hashFiles(format('./{0}/pom.xml', matrix.app-path)) != '' }}
-        uses: it-at-m/lhm_actions/action-templates/actions/action-maven-build@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+        uses: it-at-m/lhm_actions/action-templates/actions/action-maven-build@467-verwendung-von-env--statt-input-variable-in-shell
         with:
           app-path: ${{ matrix.app-path }}
       - if: ${{ github.ref == 'refs/heads/main' && (steps.node.outcome == 'success' || steps.maven.outcome == 'success') && hashFiles(format('./{0}/Dockerfile', matrix.app-path)) != '' }}
