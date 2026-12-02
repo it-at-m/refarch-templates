@@ -12,9 +12,33 @@ jobs:
     permissions:
       contents: read
       security-events: write # Required to upload SARIF results to the GitHub Security tab
+      issues: write 
     if: github.event_name == 'schedule' 
+    env:
+     GH_TOKEN: ${{ github.token }}
     steps:
       - uses: it-at-m/lhm_actions/action-templates/actions/action-trivy@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
+        continue-on-error: true
+        id: trivy-scheduled
+      - shell: bash
+        if: steps.trivy-scheduled.outcome == 'failure'
+        run: |
+          TITLE="Trivy Security Dashboard"
+          BODY="Security Issues found in ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          ISSUE_NUMBER=$(gh issue list \
+            --state open \
+            --search "\"$TITLE\" in:title" \
+            --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")] | max_by(.number).number")
+
+          if [ -n "$ISSUE_NUMBER" ] && [ "$ISSUE_NUMBER" != "null" ]; then
+            echo "Issue with #$ISSUE_NUMBER found. Add command..."
+            gh issue comment "$ISSUE_NUMBER" --body "$BODY"
+          else
+            echo "No issue found. Create new issue ..."
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
   # JOB to run change detection
   trivy-check-changed-files:
     runs-on: ubuntu-latest
