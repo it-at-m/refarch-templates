@@ -6,8 +6,8 @@
 [documentation]: https://refarch.oss.muenchen.de/templates
 [contribution-documentation]: https://refarch.oss.muenchen.de/contribute
 [itm-opensource]: https://opensource.muenchen.de/
-[license]: ../LICENSE
-[code-of-conduct]: ./CODE_OF_CONDUCT.md
+[license]: LICENSE
+[code-of-conduct]: CODE_OF_CONDUCT.md
 
 <!-- Project specific links -->
 [refarch-documentation]: https://refarch.oss.muenchen.de/
