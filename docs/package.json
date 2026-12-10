@@ -27,6 +27,6 @@
     "mermaid": "11.17.2",
     "prettier": "3.10.1",
     "vitepress": "1.6.4",
-    "vitepress-plugin-mermaid": "2.0.17"
+    "vitepress-mermaid-renderer": "1.2.3"
   }
 }

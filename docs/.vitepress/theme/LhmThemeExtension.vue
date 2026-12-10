@@ -17,9 +17,49 @@
 </template>
 
 <script setup>
+import { useData } from "vitepress";
+import { createMermaidRenderer } from "vitepress-mermaid-renderer";
 import DefaultTheme from "vitepress/theme";
+import { onMounted, watch } from "vue";
 
 const { Layout } = DefaultTheme;
+const { isDark } = useData();
+
+const initMermaid = () => {
+  const mermaidRenderer = createMermaidRenderer({
+    theme: isDark.value ? "dark" : "default",
+    htmlLabels: true,
+    static: false,
+    securityLevel: "strict", // use "sandbox" when static = true
+  });
+  mermaidRenderer.setToolbar({
+    showLanguageLabel: false,
+    downloadFormat: "svg",
+    fullscreenMode: "dialog",
+    desktop: {
+      zoomIn: "disabled",
+      zoomOut: "disabled",
+      zoomLevel: "disabled",
+      copyCode: "disabled",
+      download: "enabled",
+    },
+    fullscreen: {
+      zoomIn: "enabled",
+      zoomOut: "enabled",
+      resetView: "enabled",
+      download: "enabled",
+    },
+  });
+};
+
+onMounted(initMermaid);
+
+watch(
+  () => isDark.value,
+  () => {
+    initMermaid();
+  }
+);
 </script>
 
 <style scoped>
