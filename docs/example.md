@@ -127,7 +127,7 @@ Mermaid is a JavaScript based diagramming and charting tool that renders Markdow
 Below are some examples of using Mermaid with Vitepress.
 
 More information on Mermaid can be found in its [official documentation](https://mermaid.js.org/)
-The Vitepress integration for Mermaid is possible via the [Vitepress Plugin Mermaid](https://emersonbottero.github.io/vitepress-plugin-mermaid/).
+The Vitepress integration for Mermaid is possible via the [Vitepress Mermaid Renderer](https://vitepress-mermaid-renderer.vercel.app/).
 
 ### 1. Flow Chart
 
