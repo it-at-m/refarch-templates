@@ -2,7 +2,7 @@
 [open-issues]: https://github.com/it-at-m/refarch-templates/issues
 [new-issue]: https://github.com/it-at-m/refarch-templates/issues/new/choose
 [milestones]: https://github.com/it-at-m/refarch-templates/milestones
-[project-board]: https://github.com/orgs/it-at-m/projects/16
+[issue-board]: https://github.com/it-at-m/refarch-templates/issues/views/MDQ6VmlldzM5NDcz
 [documentation]: https://refarch.oss.muenchen.de/templates
 [contribution-documentation]: https://refarch.oss.muenchen.de/contribute
 [itm-opensource]: https://opensource.muenchen.de/
@@ -46,7 +46,7 @@ Also check the respective pages with suggestions on how to [develop][develop-doc
 ## Roadmap
 
 See the [open issues][open-issues] for a full list of proposed features (and known issues).
-To get a better overview on what's currently being worked on, check out our [project board][project-board].
+To get a better overview on what's currently being worked on, check out our [ongoing issue board][issue-board].
 We often also plan our issues in [milestones][milestones].
 
 ## Contributing
