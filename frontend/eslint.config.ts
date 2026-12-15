@@ -1,5 +1,3 @@
-import { fileURLToPath, URL } from "node:url";
-
 import jsEslintConfig from "@eslint/js";
 import vueI18nEslintConfig from "@intlify/eslint-plugin-vue-i18n";
 import {
@@ -9,13 +7,8 @@ import {
 import { ESLint } from "eslint";
 import skipFormatting from "eslint-config-prettier/flat";
 import vueEslintConfig from "eslint-plugin-vue";
-import { includeIgnoreFile } from "eslint/config";
 
 import requireDataTestConfig from "./eslint-require-data-test-plugin";
-
-const prettierIgnorePath = fileURLToPath(
-  new URL(".prettierignore", import.meta.url)
-);
 
 export default defineConfigWithVueTs(
   ESLint.defaultConfig,
@@ -73,7 +66,12 @@ export default defineConfigWithVueTs(
       "vue/multi-word-component-names": "off",
     },
   },
-  includeIgnoreFile(prettierIgnorePath, {
-    gitignoreResolution: true,
-  })
+  {
+    ignores: [
+      "dist",
+      "node_modules",
+      "route-map.d.ts",
+      "src/apis/generated/*/**",
+    ],
+  }
 );

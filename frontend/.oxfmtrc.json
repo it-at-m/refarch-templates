@@ -18,6 +18,16 @@
   "embeddedLanguageFormatting": "auto",
   "singleAttributePerLine": true,
   "sortPackageJson": false,
+  "sortImports": {
+    "groups": [
+      "value-builtin",
+      "type-import",
+      "value-external",
+      "value-internal",
+      ["value-parent", "value-sibling", "value-index"],
+      "unknown"
+    ]
+  },
   "ignorePatterns": [
     "dist",
     "node_modules",
