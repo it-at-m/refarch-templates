@@ -13,7 +13,7 @@ import { includeIgnoreFile } from "eslint/config";
 import requireDataTestConfig from "./eslint-require-data-test-plugin";
 
 const prettierIgnorePath = fileURLToPath(
-  new URL(".prettierignore", import.meta.url)
+  new URL("../.gitignore", import.meta.url)
 );
 
 export default defineConfigWithVueTs(
