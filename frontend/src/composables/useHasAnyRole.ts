@@ -16,10 +16,6 @@ export default function useHasAnyRole(roles: Role | Role[]) {
  * @return true if the user has at least one of the required roles, otherwise false.
  */
 export function hasAnyRole(requiredRoles: Role | Role[], userRoles: Role[]) {
-  const requiredRolesArray = Array.isArray(requiredRoles)
-    ? requiredRoles
-    : [requiredRoles];
-  return requiredRolesArray.some((requiredRole) =>
-    userRoles.includes(requiredRole)
-  );
+  const requiredRolesArray = Array.isArray(requiredRoles) ? requiredRoles : [requiredRoles];
+  return requiredRolesArray.some((requiredRole) => userRoles.includes(requiredRole));
 }

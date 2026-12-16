@@ -57,11 +57,7 @@ export interface VuetifyRuleAliases {
 export function mapOpenAPIToVuetifyValidationRules<
   T extends Record<string, ValidationAttributes>,
   K extends keyof T,
->(
-  rules: VuetifyRuleAliases,
-  validationAttributes: T,
-  property: K
-): ValidationRule[] {
+>(rules: VuetifyRuleAliases, validationAttributes: T, property: K): ValidationRule[] {
   const attributes = validationAttributes[property];
   const result: ValidationRule[] = [];
 

@@ -38,10 +38,7 @@ export function EncodeBracketsPlugin(): Plugin {
           return await fs.readFile(realPath, "utf-8");
         } catch {
           // eslint-disable-next-line no-console
-          console.error(
-            "vite-plugin-apigateway-bracket-fix: Could not load file: ",
-            realPath
-          );
+          console.error("vite-plugin-apigateway-bracket-fix: Could not load file: ", realPath);
         }
       }
       return null;
@@ -54,9 +51,7 @@ export function extendRoute(route: EditableTreeNode): PromiseLike<void> | void {
   if (route.components) {
     for (const [viewName, componentPath] of route.components.entries()) {
       if (componentPath.includes("[") || componentPath.includes("]")) {
-        const encodedPath = componentPath
-          .replace(/\[/g, "%5B")
-          .replace(/\]/g, "%5D");
+        const encodedPath = componentPath.replace(/\[/g, "%5B").replace(/\]/g, "%5D");
         route.components.set(viewName, encodedPath);
       }
     }

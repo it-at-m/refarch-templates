@@ -36,9 +36,7 @@ export function postConfig(body: any): RequestInit {
  */
 // eslint-disable-next-line
 export function putConfig(body: any): RequestInit {
-  const appendHeaders: HeadersInit = body.version
-    ? { "If-Match": body.version }
-    : {};
+  const appendHeaders: HeadersInit = body.version ? { "If-Match": body.version } : {};
 
   return {
     method: "PUT",
@@ -57,9 +55,7 @@ export function putConfig(body: any): RequestInit {
  */
 // eslint-disable-next-line
 export function patchConfig(body: any): RequestInit {
-  const appendHeaders: HeadersInit = body.version
-    ? { "If-Match": body.version }
-    : {};
+  const appendHeaders: HeadersInit = body.version ? { "If-Match": body.version } : {};
 
   return {
     method: "PATCH",
@@ -96,14 +92,13 @@ export function deleteConfig(): RequestInit {
  */
 export function defaultResponseHandler(
   response: Response,
-  errorMessage = "Es ist ein unbekannter Fehler aufgetreten."
+  errorMessage = "Es ist ein unbekannter Fehler aufgetreten.",
 ): void {
   if (!response.ok) {
     if (response.status === 403) {
       throw new ApiError({
         level: STATUS_INDICATORS.ERROR,
-        message:
-          "Sie haben nicht die nötigen Rechte um diese Aktion durchzuführen.",
+        message: "Sie haben nicht die nötigen Rechte um diese Aktion durchzuführen.",
       });
     } else if (response.type === "opaqueredirect") {
       location.reload();
@@ -123,7 +118,7 @@ export function defaultResponseHandler(
  */
 export function defaultCatchHandler(
   error: Error,
-  errorMessage = "Es ist ein unbekannter Fehler aufgetreten."
+  errorMessage = "Es ist ein unbekannter Fehler aufgetreten.",
 ): PromiseLike<never> {
   throw new ApiError({
     level: STATUS_INDICATORS.WARNING,
@@ -159,8 +154,6 @@ export function getSecurityHeaders(): HeadersInit {
  * @returns {string|string}
  */
 function getXSRFToken(): string {
-  const help = document.cookie.match(
-    "(^|;)\\s*" + "XSRF-TOKEN" + "\\s*=\\s*([^;]+)"
-  );
+  const help = document.cookie.match("(^|;)\\s*" + "XSRF-TOKEN" + "\\s*=\\s*([^;]+)");
   return (help ? help.pop() : "") as string;
 }

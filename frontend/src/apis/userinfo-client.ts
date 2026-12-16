@@ -1,10 +1,6 @@
 import type { UserInfo } from "@/types/UserInfo";
 
-import {
-  defaultCatchHandler,
-  defaultResponseHandler,
-  getConfig,
-} from "@/apis/fetch-utils";
+import { defaultCatchHandler, defaultResponseHandler, getConfig } from "@/apis/fetch-utils";
 import { USERINFO_EMPTY } from "@/types/UserInfo";
 
 /**
@@ -19,10 +15,7 @@ export function getUserInfo(): Promise<UserInfo> {
   return fetch("/api/sso/userinfo", getConfig())
     .catch(defaultCatchHandler)
     .then((response) => {
-      defaultResponseHandler(
-        response,
-        "Beim Laden der UserInfo ist ein Fehler aufgetreten."
-      );
+      defaultResponseHandler(response, "Beim Laden der UserInfo ist ein Fehler aufgetreten.");
       return response.json();
     })
     .then((userInfo: Partial<UserInfo>) => {
