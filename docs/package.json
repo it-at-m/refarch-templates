@@ -1,25 +1,15 @@
 {
-  "_comment": "TEMPORARY TRANSITIVE DEPENDENCY OVERRIDES FOR SECURITY FIXES",
-  "overrides": {
-    "vitepress": {
-      "vite": "6.4.5"
-    }
-  },
   "name": "refarch-templates-docs",
   "version": "0.0.0",
-  "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": {
-    "node": ">=26.13 <27",
-    "npm": ">=11.20 <12"
-  },
+  "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
     "build": "vitepress build",
-    "preview": "vitepress preview",
+    "dev": "vitepress dev",
+    "fix": "oxfmt && markdownlint -f .",
     "lint": "oxfmt --check && markdownlint .",
-    "fix": "oxfmt && markdownlint -f ."
+    "preview": "vitepress preview"
   },
   "devDependencies": {
     "markdownlint-cli": "0.50.1",
@@ -27,5 +17,15 @@
     "oxfmt": "0.83.0",
     "vitepress": "1.6.4",
     "vitepress-mermaid-renderer": "1.2.3"
-  }
+  },
+  "overrides": {
+    "vitepress": {
+      "vite": "6.4.5"
+    }
+  },
+  "engines": {
+    "node": ">=26.13 <27",
+    "npm": ">=11.20 <12"
+  },
+  "_comment": "TEMPORARY TRANSITIVE DEPENDENCY OVERRIDES FOR SECURITY FIXES"
 }
