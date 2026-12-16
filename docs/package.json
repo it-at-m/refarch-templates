@@ -18,14 +18,13 @@
     "dev": "vitepress dev",
     "build": "vitepress build",
     "preview": "vitepress preview",
-    "lint": "prettier . --check --cache && markdownlint .",
-    "fix": "prettier . --write --cache && markdownlint -f ."
+    "lint": "oxfmt --check && markdownlint .",
+    "fix": "oxfmt && markdownlint -f ."
   },
   "devDependencies": {
-    "@muenchen/prettier-codeformat": "1.0.2",
     "markdownlint-cli": "0.50.1",
     "mermaid": "12.4.1",
-    "prettier": "3.10.1",
+    "oxfmt": "0.83.0",
     "vitepress": "1.6.4",
     "vitepress-mermaid-renderer": "1.2.3"
   }

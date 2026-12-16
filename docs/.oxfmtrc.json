@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleAttributePerLine": true,
+  "sortPackageJson": {
+    "sortScripts": true
+  },
+  "sortImports": {
+    "groups": [
+      "value-builtin",
+      "type-import",
+      "value-external",
+      "value-internal",
+      ["value-parent", "value-sibling", "value-index"],
+      "unknown"
+    ]
+  }
+}
