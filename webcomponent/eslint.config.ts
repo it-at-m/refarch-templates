@@ -1,10 +1,7 @@
 import { fileURLToPath, URL } from "node:url";
 
 import jsEslintConfig from "@eslint/js";
-import {
-  defineConfigWithVueTs,
-  vueTsConfigs,
-} from "@vue/eslint-config-typescript";
+import { defineConfigWithVueTs, vueTsConfigs } from "@vue/eslint-config-typescript";
 import { ESLint } from "eslint";
 import skipFormatting from "eslint-config-prettier/flat";
 import vueEslintConfig from "eslint-plugin-vue";
@@ -12,9 +9,7 @@ import { includeIgnoreFile } from "eslint/config";
 
 import requireDataTestConfig from "./eslint-require-data-test-plugin";
 
-const prettierIgnorePath = fileURLToPath(
-  new URL("../.gitignore", import.meta.url)
-);
+const prettierIgnorePath = fileURLToPath(new URL("../.gitignore", import.meta.url));
 
 export default defineConfigWithVueTs(
   ESLint.defaultConfig,
@@ -48,5 +43,5 @@ export default defineConfigWithVueTs(
   },
   includeIgnoreFile(prettierIgnorePath, {
     gitignoreResolution: true,
-  })
+  }),
 );

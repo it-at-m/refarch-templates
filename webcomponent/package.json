@@ -1,24 +1,18 @@
 {
-  "_comment": "TEMPORARY TRANSITIVE DEPENDENCY OVERRIDES FOR SECURITY FIXES",
-  "overrides": {},
   "name": "refarch-webcomponent",
   "version": "0.0.0",
-  "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": {
-    "node": ">=26.13 <27",
-    "npm": ">=11.20 <12"
-  },
+  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "test": "vitest run",
     "build": "npm run pre-build && vue-tsc --build --noCheck && vite build && npm run post-build",
-    "pre-build": "openapi-generator-cli generate",
-    "post-build": "node ./processes/post-build.js && cyclonedx-npm --omit dev --omit optional --output-reproducible -o dist/application.cdx.json",
-    "preview": "vite preview",
+    "dev": "vite",
     "fix": "oxfmt && eslint . --fix --cache --concurrency auto",
-    "lint": "npm run pre-build && oxfmt --check && eslint . --cache --concurrency auto && vue-tsc --build --noEmit"
+    "lint": "npm run pre-build && oxfmt --check && eslint . --cache --concurrency auto && vue-tsc --build --noEmit",
+    "post-build": "node ./processes/post-build.js && cyclonedx-npm --omit dev --omit optional --output-reproducible -o dist/application.cdx.json",
+    "pre-build": "openapi-generator-cli generate",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "@muenchen/muc-patternlab-vue": "12.1.1",
@@ -47,5 +41,11 @@
     "vite-plugin-vue-devtools": "8.2.1",
     "vitest": "5.1.2",
     "vue-tsc": "3.3.14"
-  }
+  },
+  "overrides": {},
+  "engines": {
+    "node": ">=26.13 <27",
+    "npm": ">=11.20 <12"
+  },
+  "_comment": "TEMPORARY TRANSITIVE DEPENDENCY OVERRIDES FOR SECURITY FIXES"
 }
