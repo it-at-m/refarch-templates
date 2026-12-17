@@ -1,8 +1,8 @@
 <template>
   <v-avatar :size="avatarSize">
     <img
-      :src="avatarUrl"
       :alt="altText"
+      :src="avatarUrl"
     />
   </v-avatar>
 </template>
