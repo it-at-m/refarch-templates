@@ -181,9 +181,9 @@ mindmap
       On effectiveness<br/>and features
       On Automatic creation
         Uses
-            Creative techniques
-            Strategic planning
-            Argument mapping
+          Creative techniques
+          Strategic planning
+          Argument mapping
     Tools
       Pen and paper
       Mermaid

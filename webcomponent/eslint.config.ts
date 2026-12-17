@@ -44,6 +44,13 @@ export default defineConfigWithVueTs(
           },
         },
       ],
+      "vue/attributes-order": [
+        "error",
+        {
+          alphabetical: true,
+          ignoreVBindObject: true,
+        },
+      ],
     },
   },
   includeIgnoreFile(prettierIgnorePath, {
