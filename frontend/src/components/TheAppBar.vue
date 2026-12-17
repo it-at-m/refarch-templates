@@ -2,8 +2,8 @@
   <v-app-bar color="primary">
     <v-row class="align-center">
       <v-col
-        cols="3"
         class="d-flex align-center justify-start"
+        cols="3"
       >
         <v-app-bar-nav-icon
           class="mx-2"
@@ -11,8 +11,8 @@
           @click="emit('clickedNavIcon')"
         />
         <router-link
-          to="/"
           class="text-decoration-none on-primary"
+          to="/"
         >
           <v-toolbar-title class="font-weight-bold">
             <span>{{ t("app.name.part1") }}</span>
@@ -21,34 +21,34 @@
         </router-link>
       </v-col>
       <v-col
-        cols="6"
         class="d-flex align-center justify-center"
+        cols="6"
       >
         <v-text-field
           v-model="query"
+          clearable
           data-test="search-field"
           flat
-          variant="solo-inverted"
           hide-details
           :label="t('common.actions.search')"
-          clearable
           :prepend-inner-icon="mdiMagnify"
-          theme="dark"
           :rules="[rules.maxLength(20)]"
+          theme="dark"
+          variant="solo-inverted"
           @keyup.enter="search"
         />
       </v-col>
       <v-col
-        cols="3"
         class="d-flex align-center justify-end"
+        cols="3"
       >
         <theme-toggle-btn class="mr-2" />
         <app-switcher
           v-if="APPSWITCHER_URL"
           :base-url="APPSWITCHER_URL"
+          class="mr-2"
           :tags="['global']"
           variant="text"
-          class="mr-2"
         />
         <ad2-image-avatar
           v-if="userInfoStore.userInfo !== null"
