@@ -3,9 +3,9 @@
     <v-row class="text-center">
       <v-col cols="12">
         <v-img
-          src="@/assets/logo.png"
           class="my-3"
           height="200"
+          src="@/assets/logo.png"
         />
         <p v-if="isWriter">
           {{ t("views.index.isWriterText") }}

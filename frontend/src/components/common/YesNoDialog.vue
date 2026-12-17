@@ -21,8 +21,8 @@
       />
     </template>
     <v-card
-      :title="dialogtitle"
       :text="dialogtext"
+      :title="dialogtitle"
     >
       <v-card-actions>
         <v-spacer />
@@ -34,8 +34,8 @@
           {{ t("common.no") }}
         </v-btn>
         <v-btn
-          data-test="yesnodialog-btn-yes"
           color="primary"
+          data-test="yesnodialog-btn-yes"
           @click="yes"
         >
           {{ t("common.yes") }}

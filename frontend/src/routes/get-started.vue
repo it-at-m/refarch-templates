@@ -9,8 +9,8 @@
         <div>
           <a
             href="https://refarch.oss.muenchen.de/templates"
-            target="_blank"
             rel="noopener noreferrer"
+            target="_blank"
             @click="documentationClicked = true"
             >{{ t("views.getStarted.docsLinks.templates") }}</a
           >
@@ -18,8 +18,8 @@
         <div>
           <a
             href="https://refarch.oss.muenchen.de/"
-            target="_blank"
             rel="noopener noreferrer"
+            target="_blank"
             @click="documentationClicked = true"
             >{{ t("views.getStarted.docsLinks.main") }}</a
           >
@@ -28,8 +28,8 @@
     </v-row>
     <yes-no-dialog
       v-model="showDialog"
-      :dialogtitle="t('common.messages.unsavedChangesDialogTitle')"
       :dialogtext="t('common.messages.unsavedChangesDialogText')"
+      :dialogtitle="t('common.messages.unsavedChangesDialogTitle')"
       @no="cancel"
       @yes="leave"
     />

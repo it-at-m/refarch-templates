@@ -1,8 +1,8 @@
 <template>
   <v-icon-btn
-    variant="text"
-    :icon="theme.global.current.value.dark ? mdiWeatherSunny : mdiWeatherNight"
     data-test="theme-toggle-btn"
+    :icon="theme.global.current.value.dark ? mdiWeatherSunny : mdiWeatherNight"
+    variant="text"
     @click="toggleTheme"
   />
 </template>
