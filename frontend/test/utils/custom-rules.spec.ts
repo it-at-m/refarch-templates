@@ -65,17 +65,14 @@ describe("unique rule tests", () => {
       initialValue: undefined,
       expected: valid,
     },
-  ])(
-    "validates $newValue as $expected",
-    ({ newValue, existingValues, initialValue, expected }) => {
-      // given
-      const validationRule = uniqueRule(existingValues, initialValue);
+  ])("validates $newValue as $expected", ({ newValue, existingValues, initialValue, expected }) => {
+    // given
+    const validationRule = uniqueRule(existingValues, initialValue);
 
-      // when
-      const result = validationRule(newValue);
+    // when
+    const result = validationRule(newValue);
 
-      // then
-      expected(result);
-    }
-  );
+    // then
+    expected(result);
+  });
 });

@@ -16,9 +16,7 @@ import { onBeforeRouteLeave, onBeforeRouteUpdate } from "vue-router";
 export function useSaveLeave(isDirty: MaybeRefOrGetter<boolean>) {
   const showDialog = ref(false);
 
-  const pendingNavigationDecision = ref<
-    ((allowNavigation: boolean) => void) | null
-  >(null);
+  const pendingNavigationDecision = ref<((allowNavigation: boolean) => void) | null>(null);
 
   function onBeforeRouteChange() {
     if (!toValue(isDirty)) {

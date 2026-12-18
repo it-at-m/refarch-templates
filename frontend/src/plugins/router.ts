@@ -1,9 +1,6 @@
 import { mdiShieldLock } from "@mdi/js";
 import { createRouter, createWebHistory } from "vue-router";
-import {
-  routes as fileBasedRoutes,
-  handleHotUpdate,
-} from "vue-router/auto-routes";
+import { routes as fileBasedRoutes, handleHotUpdate } from "vue-router/auto-routes";
 
 import { hasAnyRole } from "@/composables/useHasAnyRole";
 import { STATUS_INDICATORS } from "@/constants";
@@ -27,10 +24,7 @@ router.beforeEach(async (to, from) => {
     await userInfoStore.fetchUserInfo();
   }
 
-  if (
-    !to.meta.hasAnyRole ||
-    hasAnyRole(to.meta.hasAnyRole, userInfoStore.currentRoles)
-  ) {
+  if (!to.meta.hasAnyRole || hasAnyRole(to.meta.hasAnyRole, userInfoStore.currentRoles)) {
     return true;
   }
 

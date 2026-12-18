@@ -13,6 +13,6 @@ export default defineConfig((configEnv) =>
         root: fileURLToPath(new URL("./", import.meta.url)),
         fsModuleCache: true,
       },
-    })
-  )
+    }),
+  ),
 );

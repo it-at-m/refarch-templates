@@ -47,10 +47,7 @@ export default defineConfig(({ mode }) => {
       }),
       vueDevTools(),
       VueI18nPlugin({
-        include: resolve(
-          dirname(fileURLToPath(import.meta.url)),
-          "./src/locales/*.json"
-        ),
+        include: resolve(dirname(fileURLToPath(import.meta.url)), "./src/locales/*.json"),
       }),
       {
         ...EncodeBracketsPlugin(),

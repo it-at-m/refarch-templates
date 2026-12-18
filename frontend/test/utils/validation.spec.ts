@@ -1,7 +1,4 @@
-import type {
-  ValidationAttributes,
-  VuetifyRuleAliases,
-} from "@/utils/validation";
+import type { ValidationAttributes, VuetifyRuleAliases } from "@/utils/validation";
 
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -160,11 +157,7 @@ describe("mapOpenAPIToVuetifyValidationRules", () => {
       expected: ["max-100-true"],
     },
   ])("$description", ({ attributes, property, expected }) => {
-    const result = mapOpenAPIToVuetifyValidationRules(
-      rules,
-      attributes,
-      property as never
-    );
+    const result = mapOpenAPIToVuetifyValidationRules(rules, attributes, property as never);
 
     expect(result).toEqual(expected);
   });
@@ -186,23 +179,16 @@ describe("mapOpenAPIToVuetifyValidationRules", () => {
         },
       },
     },
-  ])(
-    "does not add custom rule '$rule' when unavailable",
-    ({ rule, attributes }) => {
-      const rulesWithoutRule = {
-        ...rules,
-        [rule]: undefined,
-      };
+  ])("does not add custom rule '$rule' when unavailable", ({ rule, attributes }) => {
+    const rulesWithoutRule = {
+      ...rules,
+      [rule]: undefined,
+    };
 
-      const result = mapOpenAPIToVuetifyValidationRules(
-        rulesWithoutRule,
-        attributes,
-        "value"
-      );
+    const result = mapOpenAPIToVuetifyValidationRules(rulesWithoutRule, attributes, "value");
 
-      expect(result).toEqual([]);
-    }
-  );
+    expect(result).toEqual([]);
+  });
 
   test("maps pattern strings to regular expressions", () => {
     const attributes = {
@@ -241,11 +227,7 @@ describe("mapOpenAPIToVuetifyValidationRules", () => {
       },
     };
 
-    const result = mapOpenAPIToVuetifyValidationRules(
-      rules,
-      attributes,
-      "value"
-    );
+    const result = mapOpenAPIToVuetifyValidationRules(rules, attributes, "value");
 
     expect(result).toEqual([
       "required-rule",
@@ -311,9 +293,7 @@ describe("getOpenAPIValidationConstraint", () => {
   ])(
     "returns $expected for $property.$constraint",
     ({ attributes, property, constraint, expected }) => {
-      expect(
-        getOpenAPIValidationConstraint(attributes, property, constraint)
-      ).toBe(expected);
-    }
+      expect(getOpenAPIValidationConstraint(attributes, property, constraint)).toBe(expected);
+    },
   );
 });

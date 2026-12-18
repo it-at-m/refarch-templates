@@ -12,15 +12,11 @@
         <p>{{ calloutContent }}</p>
         <p>
           Das API-Gateway ist:
-          <span :style="{ color: statusColor(apiGwStatus) }">{{
-            apiGwStatus
-          }}</span>
+          <span :style="{ color: statusColor(apiGwStatus) }">{{ apiGwStatus }}</span>
         </p>
         <p>
           Das Backend ist:
-          <span :style="{ color: statusColor(backendStatus) }">{{
-            backendStatus
-          }}</span>
+          <span :style="{ color: statusColor(backendStatus) }">{{ backendStatus }}</span>
         </p>
       </template>
     </muc-callout>

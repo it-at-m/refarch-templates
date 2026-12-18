@@ -23,5 +23,5 @@ export default createRulesPlugin(
       unique: uniqueRule,
     },
   },
-  vuetify.locale
+  vuetify.locale,
 ) as Plugin;

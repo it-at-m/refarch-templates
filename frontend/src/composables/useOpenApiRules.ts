@@ -12,16 +12,12 @@ export default function useOpenApiRules<
   K extends keyof T,
 >(
   validationAttributesMap: MaybeRefOrGetter<T>,
-  property: MaybeRefOrGetter<K>
+  property: MaybeRefOrGetter<K>,
 ): ComputedRef<ValidationRule[]>;
 
-export default function useOpenApiRules<
-  T extends Record<string, ValidationAttributes>,
->(
-  validationAttributesMap: MaybeRefOrGetter<T>
-): <K extends keyof T>(
-  property: MaybeRefOrGetter<K>
-) => ComputedRef<ValidationRule[]>;
+export default function useOpenApiRules<T extends Record<string, ValidationAttributes>>(
+  validationAttributesMap: MaybeRefOrGetter<T>,
+): <K extends keyof T>(property: MaybeRefOrGetter<K>) => ComputedRef<ValidationRule[]>;
 
 /**
  * Creates Vuetify {@link ValidationRule}s from OpenAPI-generated validation
@@ -35,10 +31,7 @@ export default function useOpenApiRules<
 export default function useOpenApiRules<
   T extends Record<string, ValidationAttributes>,
   K extends keyof T,
->(
-  validationAttributesMap: MaybeRefOrGetter<T>,
-  property?: MaybeRefOrGetter<K>
-) {
+>(validationAttributesMap: MaybeRefOrGetter<T>, property?: MaybeRefOrGetter<K>) {
   const rules = useRules();
 
   const calculateRules = (property: MaybeRefOrGetter<K>) =>
@@ -46,8 +39,8 @@ export default function useOpenApiRules<
       mapOpenAPIToVuetifyValidationRules(
         rules,
         toValue(validationAttributesMap),
-        toValue(property)
-      )
+        toValue(property),
+      ),
     );
 
   return property === undefined ? calculateRules : calculateRules(property);

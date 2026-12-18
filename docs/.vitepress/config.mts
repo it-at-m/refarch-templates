@@ -31,12 +31,9 @@ export default defineConfig({
       { text: "Example", link: "/example" },
       { text: "External link", link: "https://refarch.oss.muenchen.de" },
     ],
-    socialLinks: [
-      { icon: "github", link: "https://github.com/it-at-m/refarch-templates" },
-    ],
+    socialLinks: [{ icon: "github", link: "https://github.com/it-at-m/refarch-templates" }],
     editLink: {
-      pattern:
-        "https://github.com/it-at-m/refarch-templates/blob/main/docs/:path",
+      pattern: "https://github.com/it-at-m/refarch-templates/blob/main/docs/:path",
       text: "View this page on GitHub",
     },
     footer: {

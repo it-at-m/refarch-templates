@@ -30,8 +30,7 @@ export const useUserInfoStore = defineStore("userInfo", () => {
 
   const currentRoles = computed(() => {
     const allUserInfoRoles =
-      Object.values(internalUserInfo.value?.resource_access ?? {})[0]?.roles ??
-      [];
+      Object.values(internalUserInfo.value?.resource_access ?? {})[0]?.roles ?? [];
     return allUserInfoRoles.filter(isRole);
   });
 

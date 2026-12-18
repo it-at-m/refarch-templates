@@ -58,7 +58,7 @@ watch(
   () => isDark.value,
   () => {
     initMermaid();
-  }
+  },
 );
 </script>
 

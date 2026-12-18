@@ -99,8 +99,7 @@ const requireDataTest: Rule.RuleModule = {
       },
     ],
     messages: {
-      missing:
-        "Interactive component '{{ component }}' must have a data-test attribute.",
+      missing: "Interactive component '{{ component }}' must have a data-test attribute.",
     },
   },
   create(context: Rule.RuleContext) {
@@ -179,9 +178,7 @@ const requireDataTestPlugin: RequireDataTestPlugin = {
   ...plugin,
   configs: {
     "flat/vuetify": createConfig(INTERACTIVE_VUETIFY_COMPONENTS),
-    "flat/muc-patternlab-vue": createConfig(
-      INTERACTIVE_MUC_PATTERNLAB_VUE_COMPONENTS
-    ),
+    "flat/muc-patternlab-vue": createConfig(INTERACTIVE_MUC_PATTERNLAB_VUE_COMPONENTS),
   },
 };
 

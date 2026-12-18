@@ -1,32 +1,31 @@
 {
-  "_comment": "TEMPORARY TRANSITIVE DEPENDENCY OVERRIDES FOR SECURITY FIXES",
+  "name": "refarch-templates-docs",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vitepress build",
+    "dev": "vitepress dev",
+    "fix": "oxfmt && markdownlint -f .",
+    "lint": "oxfmt --check && markdownlint .",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "markdownlint-cli": "0.50.1",
+    "mermaid": "12.4.1",
+    "oxfmt": "0.83.0",
+    "vitepress": "1.6.4",
+    "vitepress-mermaid-renderer": "1.2.3"
+  },
   "overrides": {
     "vitepress": {
       "vite": "6.4.6"
     }
   },
-  "name": "refarch-templates-docs",
-  "version": "0.0.0",
-  "type": "module",
-  "private": true,
-  "license": "MIT",
   "engines": {
     "node": ">=26.13 <27",
     "npm": ">=11.20 <12"
   },
-  "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview",
-    "lint": "prettier . --check --cache && markdownlint .",
-    "fix": "prettier . --write --cache && markdownlint -f ."
-  },
-  "devDependencies": {
-    "@muenchen/prettier-codeformat": "1.0.2",
-    "markdownlint-cli": "0.50.1",
-    "mermaid": "12.4.1",
-    "prettier": "3.10.1",
-    "vitepress": "1.6.4",
-    "vitepress-mermaid-renderer": "1.2.3"
-  }
+  "_comment": "TEMPORARY TRANSITIVE DEPENDENCY OVERRIDES FOR SECURITY FIXES"
 }

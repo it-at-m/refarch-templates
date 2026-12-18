@@ -11,7 +11,7 @@ type CustomRule<RuleArgs extends unknown[], RuleValue> = (
 type UniqueRule = <T>(
   values: T[],
   initialValue?: T | null | undefined,
-  err?: string
+  err?: string,
 ) => (value: T | null | undefined) => string | boolean;
 
 /**
@@ -26,7 +26,7 @@ type UniqueRule = <T>(
 const minRule: CustomRule<[number, boolean?, string?], number> = (
   minNumber,
   exclusive = false,
-  err
+  err,
 ) => {
   return (v) =>
     v == null ||
@@ -49,7 +49,7 @@ const minRule: CustomRule<[number, boolean?, string?], number> = (
 const maxRule: CustomRule<[number, boolean?, string?], number> = (
   maxNumber,
   exclusive = false,
-  err?
+  err?,
 ) => {
   return (v) =>
     v == null ||

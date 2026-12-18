@@ -16,10 +16,7 @@ interface SnackbarMessage {
   icon?: string;
 }
 
-const DEFAULTS: Record<
-  STATUS_INDICATORS,
-  Pick<SnackbarMessage, "timeout" | "icon">
-> = {
+const DEFAULTS: Record<STATUS_INDICATORS, Pick<SnackbarMessage, "timeout" | "icon">> = {
   [STATUS_INDICATORS.INFO]: { icon: mdiInformationOutline },
   [STATUS_INDICATORS.SUCCESS]: { icon: mdiCheckCircleOutline },
   [STATUS_INDICATORS.WARNING]: { icon: mdiAlertOutline },

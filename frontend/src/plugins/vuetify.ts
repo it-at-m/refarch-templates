@@ -1,5 +1,4 @@
 import "vuetify/styles";
-
 import type { VueI18nAdapterParams } from "vuetify/locale/adapters/vue-i18n";
 
 import { useI18n } from "vue-i18n";
