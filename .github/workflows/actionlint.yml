@@ -12,5 +12,5 @@ jobs:
       # needed to annotate the files in a pull request with comments
       pull-requests: write
     steps:
-      - if: github.event.pull_request.head.repo.full_name == github.repository
+      - if: github.event.pull_request.head.repo.fork == false
         uses: it-at-m/lhm_actions/action-templates/actions/action-actionlint@renovate/devops-actions-actionlint-2.x
