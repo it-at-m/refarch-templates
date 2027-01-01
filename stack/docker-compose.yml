@@ -80,7 +80,7 @@ services:
     <<: *security_settings
 
   init-keycloak:
-    image: klg71/keycloakmigration:0.2.130@sha256:fbec0fbbec2f90e9e912576cfb2ff108fb5703a59383b5e51c8633c130173af8
+    image: klg71/keycloakmigration:0.3.3@sha256:30f518fe3cce17f9081512356216af9a0d5e648d84b65404cc93e139c39b5fe3
     depends_on:
       - keycloak
     environment:
