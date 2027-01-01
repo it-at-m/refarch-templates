@@ -11,4 +11,4 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-dependency-review@98e478bf72548f7526c1fa9a27218acb088ca850 # v1.7.1
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-dependency-review@de20b96a2a644f4812516cec7f8d949ef0d2e636 # v1.9.2
